@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Postal Life Insurance | Premium Calculator</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+--navy:#0b2d5c;
+--gold:#c8a951;
+--light:#f4f7fb;
+--shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:var(--light);scroll-behavior:smooth;}
+
+.topbar{
+background:var(--navy);
+color:#fff;
+text-align:center;
+padding:8px;
+font-size:14px;
+letter-spacing:0.5px;
+}
+
+.navbar{
+position:sticky;
+top:0;
+background:rgba(255,255,255,0.95);
+backdrop-filter:blur(10px);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:12px 8%;
+box-shadow:var(--shadow);
+z-index:999;
+}
+
+.logo{height:55px;}
+
+.center-title{
+flex:1;
+text-align:center;
+font-weight:700;
+font-size:20px;
+color:var(--navy);
+}
+
+.hero{
+height:85vh;
+background:linear-gradient(rgba(11,45,92,.85),rgba(11,45,92,.85)),
+url('background.jpg') center/cover;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:3rem;
+margin-bottom:20px;
+letter-spacing:1px;
+}
+
+.btn{
+background:linear-gradient(45deg,var(--gold),#e5c76b);
+border:none;
+padding:15px 35px;
+border-radius:40px;
+font-weight:600;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+.btn:hover{transform:translateY(-4px);}
+
+section{padding:80px 8%;}
+h2{text-align:center;color:var(--navy);margin-bottom:40px;}
+
+.card{
+max-width:800px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:var(--shadow);
+margin-bottom:30px;
+}
+
+input,select,textarea{
+width:100%;
+padding:15px;
+margin:10px 0;
+border-radius:30px;
+border:1px solid #ccc;
+}
+
+.result-box{
+margin-top:20px;
+padding:25px;
+background:#eef3fa;
+border-left:6px solid var(--gold);
+border-radius:15px;
+text-align:center;
+font-weight:600;
+}
+
+.faq-answer{display:none;margin-top:10px;}
+.faq-answer.show{display:block;}
+
+footer{
+background:var(--navy);
+color:white;
+text-align:center;
+padding:40px;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:28px;
+box-shadow:var(--shadow);
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+भारत सरकार द्वारा समर्थित योजना | 0% GST | फॉर्म भरते ही 24 घंटे में कॉल
+</div>
+
+<div class="navbar">
+<img src="india-post-logo.png" class="logo">
+<div class="center-title">Postal Life Insurance – Nagpur GPO</div>
+<img src="pli-logo.png" class="logo">
+</div>
+
+<section class="hero">
+<div>
+<h1>सरकार की गारंटी,<br>परिवार की सम्पूर्ण सुरक्षा</h1>
+<button class="btn" onclick="document.getElementById('calculator').scrollIntoView()">प्रीमियम देखें</button>
+</div>
+</section>
+
+<section id="calculator">
+<h2>Endowment (Santosh) Premium Calculator</h2>
+<div class="card">
+
+<label>Entry Age (19–55)</label>
+<input type="number" id="ageInput" min="19" max="55">
+
+<label>Maturity Age</label>
+<select id="maturity">
+<option value="60">60</option>
+<option value="58">58</option>
+<option value="55">55</option>
+<option value="50">50</option>
+<option value="45">45</option>
+<option value="40">40</option>
+<option value="35">35</option>
+</select>
+
+<button class="btn" onclick="calculate()">Premium निकालें</button>
+
+<div class="result-box" id="result">
+यहाँ परिणाम दिखाई देगा
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>मुफ्त जानकारी हेतु फॉर्म</h2>
+<div class="card">
+
+<form id="leadForm">
+<input type="text" placeholder="पूरा नाम" required>
+<input type="email" placeholder="ईमेल आईडी" required>
+<input type="tel" placeholder="मोबाइल नंबर" pattern="[0-9]{10}" required>
+
+<label>जन्म तिथि</label>
+<input type="date" id="dob" required>
+
+<label>आयु (स्वतः)</label>
+<input type="number" id="ageAuto" readonly>
+
+<textarea placeholder="पूरा पता" required></textarea>
+
+<button class="btn">जानकारी भेजें</button>
+<p id="msg" style="margin-top:15px;font-weight:600;"></p>
+</form>
+
+</div>
+</section>
+
+<footer>
+© 2026 Nikhil Tembhurne | Postal Assistant | Nagpur GPO  
+<br>यह एक प्रमोशनल पोर्टल है।
+</footer>
+
+<a href="https://wa.me/917558393567" target="_blank" class="whatsapp">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+
+/* Premium Data */
+
+const premiumData={
+60:{19:1750,20:1750,21:1750,22:1950,23:1950,24:1950,25:2150,26:2150,27:2350,28:2350,29:2550,30:2550,31:2750,32:2750,33:2950,34:2950,35:3150,36:3350,37:3550,38:3750,39:3950,40:4150,41:4350,42:4750,43:4950,44:5350,45:5750,46:6150,47:6750,48:7350,49:7950,50:8750,51:10350,52:11750,53:13150,54:15150,55:17950}
+};
+
+function calculate(){
+let age=parseInt(document.getElementById("ageInput").value);
+let maturity=parseInt(document.getElementById("maturity").value);
+let result=document.getElementById("result");
+
+if(!age||age<19||age>55){
+result.innerHTML="⚠️ 19 से 55 के बीच आयु दर्ज करें";
+return;
+}
+if(age>=maturity){
+result.innerHTML="⚠️ Maturity Age अधिक होना चाहिए";
+return;
+}
+let premium=premiumData[maturity]?.[age];
+if(premium){
+result.innerHTML=`₹10,00,000 के लिए मासिक प्रीमियम:<h2>₹ ${premium.toLocaleString()}</h2>`;
+}else{
+result.innerHTML="इस संयोजन के लिए डेटा उपलब्ध नहीं";
+}
+}
+
+/* Age Auto */
+document.getElementById("dob").addEventListener("change",function(){
+let dob=new Date(this.value);
+let today=new Date();
+let age=today.getFullYear()-dob.getFullYear();
+if(today.getMonth()<dob.getMonth()||(today.getMonth()==dob.getMonth()&&today.getDate()<dob.getDate())){age--;}
+document.getElementById("ageAuto").value=age;
+});
+
+/* Form Submit */
+document.getElementById("leadForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("msg").innerHTML="✅ धन्यवाद! 24 घंटे में कॉल किया जाएगा।";
+this.reset();
+});
+
+</script>
+
+</body>
+</html>
